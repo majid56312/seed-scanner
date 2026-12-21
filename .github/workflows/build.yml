@@ -24,6 +24,11 @@ jobs:
             libncursesw5-dev cmake libffi-dev libssl-dev automake \
             build-essential ccache
 
+      - name: Pre-install stable Android build-tools
+        run: |
+          yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1 || true
+          yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager "build-tools;34.0.0" > /dev/null 2>&1 || true
+
       - name: Install buildozer
         run: |
           pip install --upgrade pip
@@ -32,8 +37,6 @@ jobs:
       - name: Build APK
         run: |
           buildozer android debug
-        env:
-          ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
