@@ -24,10 +24,14 @@ jobs:
             libncursesw5-dev cmake libffi-dev libssl-dev automake \
             build-essential ccache
 
-      - name: Pre-install stable Android build-tools
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Pre-install build-tools 34.0.0
         run: |
-          yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null 2>&1 || true
-          yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager "build-tools;34.0.0" > /dev/null 2>&1 || true
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          yes | sdkmanager "build-tools;34.0.0" "platforms;android-34" > /dev/null 2>&1 || true
+          ls -la $ANDROID_SDK_ROOT/build-tools/
 
       - name: Install buildozer
         run: |
